@@ -5,7 +5,7 @@ from mysql.connector import connection
 class MyClass(object):
     def __init__(self):
         self.message = 'Hello'
-        return self  # Noncompliant
+        #return self  # Noncompliant
 
 
 
