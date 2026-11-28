@@ -1,4 +1,6 @@
 import crypt
 from hashlib import pbkdf2_hmac
+import secrets
 
-hash = pbkdf2_hmac('sha256', password, b'D8VxSmTZt2E2YV454mkqAY5e', 100000)    # Noncompliant: salt is hardcoded
+salt = secrets.token_bytes(16)
+hash = hashlib.scrypt(password, salt=salt, n=2**17, r=8, p=1)
